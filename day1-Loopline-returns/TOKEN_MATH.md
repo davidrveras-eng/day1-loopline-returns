@@ -8,11 +8,20 @@
 Verified at https://claude.com/pricing as of 2026-08-06.
 
 ## Per-Run Token Accounting
+
+This section is generated automatically by `scripts/generate_report.py`
+(called at the end of `main.py`) directly from `session_logs/cost_log.csv` —
+don't hand-edit between the markers, it gets overwritten on the next run.
+
+<!-- RUN_TABLE_START -->
 | Run # | Task | Input tokens | Output tokens | Input cost | Output cost | Total cost |
 |---|---|---|---|---|---|---|
-| 1 | Process all 8 `returns.csv` rows (Policy Analyst + Reply Drafter, 2 calls/row) | 9,039 | 2,873 | $0.018078 | $0.028730 | $0.046808 |
+| 1 | process all 8 returns.csv rows: classify+decide, draft reply | 9039 | 2873 | $0.018078 | $0.028730 | $0.046808 |
 
 **Total across all runs:** $0.046808
+
+**Cost per successful (passing) run:** $0.046808
+<!-- RUN_TABLE_END -->
 
 ## Notes
 - Tokens counted via the API's own `response.usage` field on every call
@@ -26,6 +35,8 @@ Verified at https://claude.com/pricing as of 2026-08-06.
   token spend. No caching was used — the system prompts are short and each
   row is a one-shot call, so the 512-token cache minimum wouldn't be hit
   reliably and repeated runs are infrequent.
-- **Cost per successful outcome:** $0.046808 ÷ 8 rows = **$0.00585/row** —
-  each return request (policy decision + drafted reply) costs just over
-  half a cent to process end to end.
+- **Cost per successful outcome (per return processed):** $0.046808 ÷ 8 rows
+  = **$0.00585/row** — the "cost per passing run" row above is the coarser,
+  per-run version of the same metric (a "run" here processes all 8 rows at
+  once, so right now the two numbers are equal by coincidence of there being
+  one run so far).
