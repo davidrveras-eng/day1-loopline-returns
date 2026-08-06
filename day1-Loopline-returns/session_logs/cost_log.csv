@@ -1,0 +1,2 @@
+run_id,timestamp,task,model,input_tokens,output_tokens,input_cost,output_cost,total_cost,passed
+1,2026-08-06T03:41:14.153945,"process all 8 returns.csv rows: classify+decide, draft reply",claude-sonnet-5,9039,2873,0.018078,0.02873,0.046808,True

@@ -9,7 +9,9 @@ from datetime import datetime
 
 RATES = {
     # model_name: (input_$_per_million, output_$_per_million)
-    "claude-sonnet-5": (3.00, 15.00),  # PLACEHOLDER -- verify current rate before submitting
+    # Intro pricing through 2026-08-31, verified at https://claude.com/pricing;
+    # reverts to $3.00 / $15.00 after that.
+    "claude-sonnet-5": (2.00, 10.00),
 }
 
 LOG_PATH = os.path.join(os.path.dirname(__file__), "..", "session_logs", "cost_log.csv")
@@ -34,7 +36,7 @@ def log_run(run_id, model, input_tokens, output_tokens, task_desc="", passed=Non
         "passed": passed,
     }
 
-    file_exists = os.path.isfile(LOG_PATH)
+    file_exists = os.path.isfile(LOG_PATH) and os.path.getsize(LOG_PATH) > 0
     with open(LOG_PATH, "a", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=row.keys())
         if not file_exists:
