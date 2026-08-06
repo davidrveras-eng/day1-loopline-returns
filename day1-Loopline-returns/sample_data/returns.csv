@@ -1,0 +1,9 @@
+order_id,customer_name,purchase_date,request_date,item,price,reason,message
+1001,J. Alvarez,7/1/2026,7/20/2026,Denim jacket, $89.00 ,damaged,The jacket arrived with a torn sleeve. I want a refund.
+1002,M. Chen,6/1/2026,8/5/2026,Wool sweater, $120.00 ,changed_mind,"I don't like the color anymore, can I return it?"
+1003,R. Patel,7/15/2026,7/25/2026,Leather boots, $210.00 ,wrong_size,You sent me a size 9 but I ordered a size 7.
+1004,S. Okafor,7/10/2026,7/18/2026,Silk scarf, $45.00 ,changed_mind,"Changed my mind, don't need it anymore."
+1005,T. Nguyen,5/1/2026,8/1/2026,Cotton t-shirt, $25.00 ,damaged,Shirt had a hole in it when it arrived.
+1006,A. Kowalski,7/22/2026,7/29/2026,Wool coat, $310.00 ,wrong_size,"Ordered a medium, got a small instead."
+1007,L. Fischer,7/5/2026,7/12/2026,Running shoes, $175.00 ,damaged,Sole was detached from one shoe on arrival.
+1008,D. Osei,6/20/2026,7/30/2026,Baseball cap, $20.00 ,changed_mind,"Just don't want it anymore, sorry."
