@@ -36,7 +36,7 @@ def log_run(run_id, model, input_tokens, output_tokens, task_desc="", passed=Non
         "passed": passed,
     }
 
-    file_exists = os.path.isfile(LOG_PATH)
+    file_exists = os.path.isfile(LOG_PATH) and os.path.getsize(LOG_PATH) > 0
     with open(LOG_PATH, "a", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=row.keys())
         if not file_exists:
